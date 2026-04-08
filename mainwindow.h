@@ -162,6 +162,7 @@ private:
     int rxFrames;
     bool inhibitFilterUpdate;
     bool UseAsciiDec;
+    bool useColorsByCanId;
     bool allowCapture;
     bool ignoreDBCColors;
     bool CSVAbsTime;

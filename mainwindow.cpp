@@ -37,6 +37,7 @@ MainWindow::MainWindow(QWidget *parent) :
 #endif
 
     UseAsciiDec = false;
+    useColorsByCanId = false;
     selfRef = this;
 
     this->setWindowTitle("Savvy CAN V" + QString::number(VERSION) + " [Built " + QString(__DATE__) +"]");
@@ -420,6 +421,9 @@ void MainWindow::readUpdateableSettings()
     UseAsciiDec = settings.value("Main/UseAsciiDec", true).toBool();
     model->setUseAsciiDec(UseAsciiDec);
     Utility::decimalMode = UseAsciiDec;
+
+    useColorsByCanId = settings.value("Main/ColorsByCanId", false).toBool();
+    model->setUseColorsByCanId(useColorsByCanId);
 
     bool tempBool;
     TimeStyle ts = TS_MICROS;
